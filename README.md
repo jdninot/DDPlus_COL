@@ -1,82 +1,80 @@
 # DD+
 
+## HIV–HPV in Colombia Project
 
+This repository contains the code and resources used for data management, data cleaning, statistical analysis, and results generation for the **HIV–HPV in Colombia project**.
 
-Code repository for the management, cleaning, analysis and generation of results for the \*\*HIV-HPV in Colombia\*\* project.
+## Repository Structure
 
+The repository is organized into three main directories:
 
+- **`CODE/`**: Contains scripts for data cleaning, validation, sample size calculations, and statistical analysis.
+- **`DATA/`**: Contains the datasets and associated data files used in the project.
+- **`ENV/`**: Contains environment-related files and resources required for project reproducibility.
 
-\## Description
+### Directory Overview
 
-
-
+```text
+DD+/
+│
+└── BL-6FUP/
+    │
+    ├── CODE/
+    │   │
+    │   ├── Analysis/
+    │   │   ├── Leaders_Providers/
+    │   │   │   ├── 2_1_P_Descriptive_analysis.R
+    │   │   │   └── 2_2_P_Statistical_modeling.R
+    │   │   │
+    │   │   └── Patients/
+    │   │       ├── 2_1_P_Descriptive_analysis.R
+    │   │       └── 2_2_P_Statistical_modeling.R
+    │   │
+    │   ├── Data cleansing/
+    │   │   ├── Leaders_Providers/
+    │   │   │   ├── 1_1_Data_cleansing.R
+    │   │   │   ├── 1_2_Validation_others.R
+    │   │   │   └── 1_3_Data_cleansing_CSRI.R
+    │   │   │
+    │   │   └── Patients/
+    │   │       ├── 1_1_Data_cleansing.R
+    │   │       ├── 1_2_Validation_others.R
+    │   │       └── 1_3_Data_cleansing_CSRI.R
+    │   │
+    │   └── Sample Size/
+    │       ├── 0_Sample_Size.html
+    │       └── 0_Sample_Size.qmd
+    │
+    ├── DATA/
+    │   ├── CentroNIHREnSaludGlo_DATA_2026-07-04_0002.csv
+    │   └── CentroNIHREnSaludGlo_R_2026-07-04_0002.r
+    │
+    └── ENV/
 ```
 
-\## Repository structure
+## Code Organization
 
+The scripts are organized according to the main stages of the data processing and analysis workflow:
 
+| Directory | Description |
+|---|---|
+| `Data cleansing/` | Data cleaning, preparation, and validation scripts. |
+| `Analysis/` | Descriptive analyses and statistical modeling. |
+| `Sample Size/` | Sample size calculations and related reports. |
 
-\\---BL-6FUP
+The scripts are further divided into two study populations:
 
-&#x20;   +---CODE
+- **Leaders and Providers**
+- **Patients**
 
-&#x20;   |   +---Analysis
+## Data
 
-&#x20;   |   |   +---Leaders\_Providers
+The `DATA/` directory contains the datasets and associated files required to run the analysis scripts.
 
-&#x20;   |   |   |       2\_1\_P\_Descriptive\_analysis.R
+**Note:** Access to the original project data may be restricted. Do not upload identifiable, confidential, or sensitive participant information to this repository.
 
-&#x20;   |   |   |       2\_2\_P\_Statistical\_modeling.R
+## Reproducibility
 
-&#x20;   |   |   |
+The `ENV/` directory is intended to store files and resources related to the computational environment, including package dependencies and configuration files.
 
-&#x20;   |   |   \\---Patients
-
-&#x20;   |   |           2\_1\_P\_Descriptive\_analysis.R
-
-&#x20;   |   |           2\_2\_P\_Statistical\_modeling.R
-
-&#x20;   |   |
-
-&#x20;   |   +---Data cleansing
-
-&#x20;   |   |   +---Leaders\_Providers
-
-&#x20;   |   |   |       1\_1\_Data\_cleansing.R
-
-&#x20;   |   |   |       1\_2\_Validation\_others.R
-
-&#x20;   |   |   |       1\_3\_Data\_cleansing\_CSRI.R
-
-&#x20;   |   |   |
-
-&#x20;   |   |   \\---Patients
-
-&#x20;   |   |           1\_1\_Data\_cleansing.R
-
-&#x20;   |   |           1\_2\_Validation\_others.R
-
-&#x20;   |   |           1\_3\_Data\_cleansing\_CSRI.R
-
-&#x20;   |   |
-
-&#x20;   |   \\---Sample Size
-
-&#x20;   |           0\_Sample\_Size.html
-
-&#x20;   |           0\_Sample\_Size.qmd
-
-&#x20;   |
-
-&#x20;   +---DATA
-
-&#x20;   |       CentroNIHREnSaludGlo\_DATA\_2026-07-04\_0002.csv
-
-&#x20;   |       CentroNIHREnSaludGlo\_R\_2026-07-04\_0002.r
-
-&#x20;   |
-
-&#x20;   \\---ENV
-
-```
 
