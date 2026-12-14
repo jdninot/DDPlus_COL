@@ -1,8 +1,8 @@
 # /////////////////////////////////////////////////////////////////////////////
-# Resumen ---------------------------------------------------------------------
+# Resumen: ---------------------------------------------------------------------
 # Proyecto:  Trial DD+
-# Script:    Data_cleansing.R
-# Propósito: Importación, limpieza y consolidación de las bases de datos
+# Script:    Data_cleansing_CSRI.R
+# Propósito:
 # Responsable: David Niño
 # /////////////////////////////////////////////////////////////////////////////
 
@@ -27,17 +27,17 @@ library(Hmisc)
 # /////////////////////////////////////////////////////////////////////////////
 
 ## Importar datos -------------------------------------------------------------
-data <- read.csv('DATA/CentroNIHREnSaludGlo_DATA_2026-07-04_0002.csv')
+data_bond <- read.csv('BL-6FUP/DATA/CentroNIHREnSaludGlo_DATA_2026-07-04_0002.csv')
 
 ## Filtrar por tipo de participante y participante aleatorizado ----------------
-data <- data |> filter(redcap_event_name %in% 
+data_bond <- data_bond |> filter(redcap_event_name %in% 
                          c("lnea_base_arm_1", 
                            "seguimiento_6_mese_arm_1"))
-data <- data |> filter(tipo_participante == 1)
-data <- data |> filter(!is.na(randomization_group))
+data_bond <- data_bond |> filter(tipo_participante == 1)
+data_bond <- data_bond |> filter(!is.na(randomization_group))
 
 ## Seleccionar las variables de interes para el analisis ----------------------
-data <- data |> select(
+data_bond <- data_bond |> select(
   # Cover Page
   -tipo_registro,
   -tipo_participante,
@@ -46,8 +46,8 @@ data <- data |> select(
   -criterio_exclusion,
   -tratamiento_ambulatorio,
   
-  # Sociodemográfico (líderes/aplicadores)
-  -estado_civil_lidaplic,
+  # Sociodemográfico (líderes/apply_evaldores)
+  -status_civil_lidaplic,
   -estudios_lidaplic,
   -ocupacion_lidaplic_otros,
   -ocupacion_lidaplic___1,
@@ -78,9 +78,9 @@ data <- data |> select(
   -grupo_social_lidaplic___9,
   -grupo_social_lidaplic_otro,
   -pueblo_originario_otro,
-  -sociodemogrfico_lderesaplicadores_complete,
+  -sociodemogrfico_lderesapply_evaldores_complete,
   
-  # AIM/IAM/FIM Aplicadores
+  # AIM/IAM/FIM apply_evaldores
   -aim_1_lidaplic,
   -aim_2_lidaplic,
   -aim_3_lidaplic,
@@ -107,7 +107,7 @@ data <- data |> select(
   -fecha1_ea_2,
   -tipo_reporte_ea,
   -fecha_ingreso_sujeto_ea,
-  -estado_sujeto_ea,
+  -status_sujeto_ea,
   -edad_ea,
   -sexo_ea,
   -ant_patologico_ea,
